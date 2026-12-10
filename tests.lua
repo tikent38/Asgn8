@@ -22,4 +22,24 @@ local env = {binding}
 local closure = A.ClosV({"y"}, A.IdC("x"), env)
 assert(closure.env == env)
 
-print("All 10 tests passed")
+print("All 10 data definition tests passed")
+
+-- Interpreter tests
+
+local num_result = A.interp(A.NumC(5), A.top_env)
+assert(num_result.tag == "NumV" and num_result.n == 5)
+
+local str_result = A.interp(A.StrC("hello"), A.top_env)
+assert(str_result.tag == "StrV" and str_result.s == "hello")
+
+local lam_result = A.interp(
+    A.LamC({"x"}, A.IdC("x")),
+    A.top_env
+)
+
+assert(lam_result.tag == "ClosV")
+assert(lam_result.params[1] == "x")
+assert(lam_result.body.name == "x")
+assert(lam_result.env == A.top_env)
+
+print("All 3 interpreter test cases passed")
