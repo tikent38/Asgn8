@@ -1,4 +1,4 @@
-local A = require("ast")
+local A = require("interp")
 
 assert(A.NumC(5).n == 5)
 assert(A.StrC("hello").s == "hello")

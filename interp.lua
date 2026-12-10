@@ -1,5 +1,5 @@
 -- Interpreter
-
+local M = require("ast")
 function M.interp(e, env) 
     -- using if-elseif-else to replicate match
     if e.tag == "NumC" then 
@@ -201,3 +201,4 @@ function M.serialize(v)
     end
 end
         
+return M
