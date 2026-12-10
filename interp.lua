@@ -22,9 +22,20 @@ function M.interp(e, env)
     elseif e.tag == "LamC" then
         return M.ClosV(e.params, e.body, env)
     elseif e.tag == "AppC" then
-        local fun-value = M.interp(e.fun, env)
+        local fun_value = M.interp(e.fun, env)
         -- lua doesn't have map so make array and for loop
-        local args-value = {}
+        local args_value = {}
         for i, arg in ipairs(e.args) do 
-            args-value[i] = M.interp(arg, env)
+            args_value[i] = M.interp(arg, env)
+        if fun_value.tag == "PrimV" then
+            M.app_prim(fun_value.name args_value)
+        elseif fun_value.tag == "ClosV" then
+            if #fun_value.params == #args_value then
+                M.interp(M.update_env fun_value.params args_value fun_value.clos_env)
+            else error("DRMG4: wrong number of fun args")
+            end
+        else error("DRMG4: cannot apply a non-function")
+        end
+    end
+
 
