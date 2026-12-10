@@ -34,12 +34,11 @@ function M.interp(e, env)
             args_value[i] = M.interp(arg, env)
         end
         if fun_value.tag == "PrimV" then
-            return M.app_prim(fun_value.name args_value)
-        end
+            return M.app_prim(fun_value.name, args_value)
         elseif fun_value.tag == "ClosV" then
             -- the '#' gets length
             if #fun_value.params == #args_value then
-                local new_env = M.update_env(fun_value.params, args_value, fun_value.clos_env)
+                local new_env = M.update_env(fun_value.params, args_value, fun_value.env)
                 return M.interp(fun_value.body, new_env)
             else 
                 error("wrong number of fun args")
@@ -122,8 +121,7 @@ function M.app_prim(name, args)
         if #args == 2 and
         args[1].tag == "NumV" and
         args[2].tag == "NumV" then
-            return M.NumV(args[1].n <= args[2].n)
-            end
+            return M.BoolV(args[1].n <= args[2].n)
         else
             error("/ requires 2 numbers")
         end
@@ -150,7 +148,7 @@ function M.app_prim(name, args)
     elseif name == "strlen" then
         if #args == 1 and 
         args[1].tag == "StrV" then
-            return M.NumV(#args[i].s)
+            return M.NumV(#args[1].s)
         else
             error("strlen requires 1 string")
         end
