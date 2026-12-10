@@ -184,4 +184,20 @@ function M.app_prim(name, args)
         error("error requires a value")
     end
 end
+
+function M.serialize(v)
+    if v.tag == "NumV" then
+        return tostring(v.n)
+    elseif v.tag == "BoolV" then
+        return tostring(v.b)
+    elseif v.tag == "StrV" then
+        return string.format("%q", v.s)
+    elseif v.tag == "ClosV" then
+        return "#<procedure>"
+    elseif v.tag == "PrimV" then
+        return "#<primop>"
+    else
+        error("invalid value")
+    end
+end
         
